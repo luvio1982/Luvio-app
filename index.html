@@ -1,1 +1,178 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LUVIO – Your Life Intelligence</title>
+<style>
+*{box-sizing:border-box}
+body{
+margin:0;
+font-family:Arial,sans-serif;
+background:#07152f;
+color:#fff;
+}
+header{
+padding:25px 20px;
+text-align:center;
+}
+.logo{
+font-size:38px;
+font-weight:bold;
+letter-spacing:7px;
+color:#e8c98a;
+}
+.tagline{
+color:#b9c5dc;
+font-size:13px;
+margin-top:8px;
+}
+main{
+max-width:650px;
+margin:auto;
+padding:15px 20px 40px;
+}
+h1{
+font-size:27px;
+text-align:center;
+margin-top:30px;
+}
+.intro{
+text-align:center;
+color:#c4cce0;
+line-height:1.6;
+margin-bottom:30px;
+}
+.card{
+background:#102448;
+border:1px solid #263d62;
+border-radius:16px;
+padding:20px;
+margin-bottom:15px;
+}
+.card h2{
+color:#e8c98a;
+font-size:18px;
+}
+input,textarea{
+width:100%;
+padding:14px;
+border-radius:9px;
+border:1px solid #536786;
+background:#091a36;
+color:white;
+font-size:15px;
+margin:8px 0;
+}
+button{
+width:100%;
+padding:15px;
+border:0;
+border-radius:9px;
+background:#d9b979;
+color:#07152f;
+font-size:16px;
+font-weight:bold;
+cursor:pointer;
+margin-top:10px;
+}
+button:hover{background:#f0d49b}
+#answer{
+white-space:pre-wrap;
+line-height:1.6;
+color:#f1dfb8;
+margin-top:15px;
+}
+footer{
+text-align:center;
+color:#8999b5;
+font-size:12px;
+padding:25px;
+}
+</style>
+</head>
+<body>
+
+<header>
+<div class="logo">LUVIO</div>
+<div class="tagline">Your Life. Your Intelligence. Your Future.</div>
+</header>
+
+<main>
+<h1>Welcome to LUVIO</h1>
+
+<p class="intro">
+Your personal life intelligence assistant.
+One place to organize your life, plan your future
+and make better decisions.
+</p>
+
+<div class="card">
+<h2>✨ How can I help you today?</h2>
+<textarea id="question" rows="4"
+placeholder="Tell LUVIO what you need..."></textarea>
+<button onclick="askLuvio()">Ask LUVIO</button>
+<div id="answer"></div>
+</div>
+
+<div class="card">
+<h2>📅 Your Daily Life</h2>
+<p>Organize your day, tasks and priorities.</p>
+<input id="task" placeholder="Write your task...">
+<button onclick="addTask()">Add Task</button>
+<div id="tasks"></div>
+</div>
+
+<div class="card">
+<h2>🎯 Your Goals</h2>
+<p>Every big achievement starts with one step.</p>
+<input id="goal" placeholder="Write your goal...">
+<button onclick="addGoal()">Save Goal</button>
+<div id="goals"></div>
+</div>
+
+<div class="card">
+<h2>🌍 Your World</h2>
+<p>
+LUVIO is designed to help people worldwide
+with everyday decisions, planning, organization
+and future opportunities.
+</p>
+</div>
+</main>
+
+<footer>
+LUVIO © 2026 · Intelligence for Everyday Life
+</footer>
+
+<script>
+function askLuvio(){
+const q=document.getElementById("question").value;
+const a=document.getElementById("answer");
+if(!q.trim()){
+a.innerText="Please tell me what you need help with.";
+return;
+}
+a.innerText="Thank you for sharing. LUVIO is your personal assistant. Your next step is to organize this request and find the best solution.\n\nYour request: "+q+"\n\nAI connection will be added in the next development stage.";
+}
+function addTask(){
+const v=document.getElementById("task").value;
+if(!v.trim())return;
+const d=document.createElement("p");
+d.innerText="✓ "+v;
+document.getElementById("tasks").appendChild(d);
+document.getElementById("task").value="";
+}
+function addGoal(){
+const v=document.getElementById("goal").value;
+if(!v.trim())return;
+const d=document.createElement("p");
+d.innerText="★ "+v;
+document.getElementById("goals").appendChild(d);
+document.getElementById("goal").value="";
+}
+</script>
+
+</body>
+</html>
